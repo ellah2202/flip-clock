@@ -1,66 +1,22 @@
-import { effect, signal } from "./utils/signals"
+import { getDays, getMonths, setEffect } from "./utils/tools";
+import { computed,signal } from "./utils/signals";
 
-const sec = signal(0);
-const hrs = signal(0);
-const min = signal(0);
+const now = signal(new Date());
 
-const secondes = signal<null | HTMLSpanElement>(null)
-const hours = signal<null | HTMLSpanElement>(null)
-const minutes = signal<null | HTMLSpanElement>(null)
-
-const dd = signal(0)
-const mm = signal(0)
-
-const days = signal<null | HTMLParagraphElement>(null)
-const months = signal<null | HTMLParagraphElement>(null)
-
-const period = signal<null | HTMLParagraphElement>(null)
-
-export function setPeriod()
-{
-
-}
-
-/**Hours  */
-
-export function setHours(pHours : HTMLSpanElement | null, pMinutes : HTMLSpanElement | null, pSecondes : HTMLSpanElement | null)
-{
-  hours.value = pHours
-  minutes.value = pMinutes
-  secondes.value = pSecondes
-}
-
-effect(() => {
-  if (secondes.value)
-    secondes.value.innerHTML = `${sec.value}`
-  if (hours.value)
-    hours.value.innerHTML = `${hrs.value}`
-  if (minutes.value)
-    minutes.value.innerHTML = `${min.value}`
-})
+const hours = computed(() => String(now.value.getHours()).padStart(2, "0"));
+const minutes = computed(() => String(now.value.getMinutes()).padStart(2, "0"));
+const seconds = computed(() => String(now.value.getSeconds()).padStart(2, "0"));
+const date = computed(() => String(now.value.getDate()).padStart(1, "0"))
+const day = computed(() => String(getDays(now.value.getDay())))
+const month = computed(() => String(getMonths(now.value.getMonth())))
 
 setInterval(() => {
-    sec.value = new Date().getSeconds();
-    min.value = new Date().getMinutes();
-    hrs.value = new Date().getHours();
+    now.value = new Date();
 }, 1000);
 
-/** Days */
-
-export function setDays(pDay: HTMLParagraphElement | null, pMonths : HTMLParagraphElement | null) {
-  days.value = pDay
-  months.value = pMonths
-}
-
-effect(() => {
-  // if (days.value)
-  //   days.value.innerHTML = `${dateNow.getDate()}`
-  // if (months.value)
-  // {
-  //    const monthsList = ["Jan.", "Feb.", "Mar.", "Avr.", "Mai", "Jun.", "Jul.", "Aut.", "Sep.", "Oct.", "Nov.", "Dec."]
-  //   const rlMonths = monthsList[dateNow.getMonth()]
-  //   months.value.innerHTML = `${rlMonths}`
-  // }
-})
-
-
+setEffect("hours", () => hours.value);
+setEffect("minutes", () => minutes.value);
+setEffect("secondes", () => seconds.value);
+setEffect("days", () => day.value);
+setEffect("dates", () => date.value);
+setEffect("months", () => month.value);
