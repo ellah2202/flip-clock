@@ -1,4 +1,3 @@
-import flip from "./flip";
 import { effect } from "./signals";
 
 const months = [
@@ -32,9 +31,9 @@ export function getById(id:string) {
 }
 
 export function setEffect(id: string, getValue: () => string) {
-    const element = getById(id)!;
     effect(() => {
-       flip(element, getValue());
+        const element = getById(id);
+        if (element) element.innerHTML = getValue();
     });
 }
 
