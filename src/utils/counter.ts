@@ -1,5 +1,5 @@
-import { getDays, getMonths, setEffect } from "./utils/tools";
-import { computed,signal } from "./utils/signals";
+import { getDays, getMonths, setEffect } from "./tools";
+import { computed,signal } from "./signals";
 
 const now = signal(new Date());
 

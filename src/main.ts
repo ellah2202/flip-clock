@@ -1,4 +1,4 @@
-import './style.css'
+import './style/style.css'
 
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
 <section>
@@ -16,5 +16,5 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
 </section>
 `
 
-import('./counter.ts')
+import('./utils/counter.ts')
 
