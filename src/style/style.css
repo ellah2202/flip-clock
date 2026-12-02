@@ -1,0 +1,59 @@
+@font-face {
+    font-family: 'Megrim';
+    src: url('../assets/font/Megrim-Regular.ttf') format('ttf');
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+  --bg: #ffffff;
+  --card: #fddadc;
+  --accent: #ff8585;
+  --active: #ffe9ea;
+  --ink: #2f2f3a;
+
+  --font-label: "Megrim", sans-serif;
+  --font-digits: "Megrim", sans-serif;
+
+  --radius-card: 22px;
+  --radius-dock: 14px;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--bg);
+  color: var(--accent);
+  font-family: var(--font-label);
+}
+.header {
+    display: flex;
+}
+
+.header .icon {
+    width: 50px;
+    /* height: 12%; */
+}
+
+.header .logo {
+    width: 75px;
+    /* height: 12%; */
+}
