@@ -1,4 +1,4 @@
-import { getDays, getMonths, setEffect } from "./tools";
+import { getDays, getMonths, setEffect, setFlipEffect } from "./tools";
 import { computed,signal } from "./signals";
 
 const now = signal(new Date());
@@ -14,9 +14,9 @@ setInterval(() => {
     now.value = new Date();
 }, 1000);
 
-setEffect("hours", () => hours.value);
-setEffect("minutes", () => minutes.value);
-setEffect("secondes", () => seconds.value);
+setFlipEffect("hours", () => hours.value);
+setFlipEffect("minutes", () => minutes.value);
+setFlipEffect("secondes", () => seconds.value);
 setEffect("days", () => day.value);
 setEffect("dates", () => date.value);
 setEffect("months", () => month.value);

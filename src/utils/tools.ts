@@ -1,4 +1,5 @@
 import { effect } from "./signals";
+import FlipDigit from "./flip";
 
 const months = [
   "January",
@@ -34,6 +35,16 @@ export function setEffect(id: string, getValue: () => string) {
     effect(() => {
         const element = getById(id);
         if (element) element.innerHTML = getValue();
+    });
+}
+
+export function setFlipEffect(id:string, getValue: () => string) {
+    effect(() => {
+        const element = getById(id);
+        if (element) {
+            const flipElement = new FlipDigit(element);
+            flipElement.set(getValue())
+        }
     });
 }
 

@@ -66,6 +66,8 @@ button {
   outline-offset: 3px;
 }
 
+/**** Header ****/
+
 .topbar {
   display: flex;
   align-items: flex-start;
@@ -108,4 +110,67 @@ button {
   opacity: 0.75;
 }
 
+/*****Flip Animation*****/
 
+.flip-digit {
+  --flip-bg: var(--card, #fddadc);
+  --flip-duration: 0.3s;
+  --flip-perspective: 700px;
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: var(--flip-perspective);
+}
+
+.flip-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  background: var(--flip-bg);
+  backface-visibility: hidden;
+}
+
+.flip-half--top    { top: 0;   transform-origin: bottom; }
+.flip-half--bottom { top: 50%; transform-origin: top; }
+
+/* Le chiffre occupe toute la hauteur ; chaque moitié n'en montre que la sienne */
+.flip-half span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 200%;
+  display: grid;
+  place-items: center;
+}
+
+.flip-half--top span    { top: 0; }
+.flip-half--bottom span { top: -100%; }
+
+/* Feuilles mobiles : cachées tant qu'aucune animation n'est en cours */
+.flip-half--leaf { visibility: hidden; z-index: 3; }
+.is-flipping .flip-half--leaf { visibility: visible; }
+
+.is-flipping .flip-half--top.flip-half--leaf {
+  animation: flip-down var(--flip-duration) ease-in both;
+}
+
+.is-flipping .flip-half--bottom.flip-half--leaf {
+  animation: flip-up var(--flip-duration) ease-out var(--flip-duration) both;
+}
+
+@keyframes flip-down {
+  from { transform: rotateX(0); }
+  to   { transform: rotateX(-90deg); }
+}
+
+@keyframes flip-up {
+  from { transform: rotateX(90deg); }
+  to   { transform: rotateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-digit { --flip-duration: 1ms; }
+}
