@@ -5,7 +5,7 @@ import Clock from "./pages/Clock";
 import Checklist from "./pages/Checklist";
 import Pomodoro from "./pages/Pomodoro";
 import Timer from "./pages/Timer";
-import { initClock } from "./utils/counter";
+import { initClock } from "./utils/clock";
 
 type Pages = "clock" | "checklist" | "pomodoro" | "timer";
 
