@@ -38,13 +38,16 @@ export function setEffect(id: string, getValue: () => string) {
     });
 }
 
-export function setFlipEffect(id:string, getValue: () => string) {
+export function setFlipEffect(id: string, getValue: () => string) {
+    const element = getById(id);
+    if (!element) return;
+
+    const initialValue = getValue();
+    element.textContent = initialValue;
+    const flipElement = new FlipDigit(element);
+
     effect(() => {
-        const element = getById(id);
-        if (element) {
-            const flipElement = new FlipDigit(element);
-            flipElement.set(getValue())
-        }
+        flipElement.set(getValue());
     });
 }
 

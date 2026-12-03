@@ -7,15 +7,14 @@
    ========================================================================== */
 
 export default class FlipDigit {
+  root: HTMLElement;
+  value: string;
+  top: HTMLElement;
+  bottom: HTMLElement;
+  leafTop: HTMLElement;
+  leafBottom: HTMLElement;
 
-    root : HTMLElement = null;
-    value : string = null;
-    top : HTMLElement = null;
-    bottom : HTMLElement = null;
-    leafTop : HTMLElement = null;
-    leafBottom : HTMLElement = null;
-
-  constructor(root : HTMLElement) {
+  constructor(root: HTMLElement) {
     this.root = root;
     this.value = root.textContent.trim();
     this.root.textContent = "";
@@ -31,10 +30,12 @@ export default class FlipDigit {
     this.write(this.value, this.value);
 
     // Fin de l'animation : on fige la nouvelle valeur
-    this.leafBottom.addEventListener("animationend", () => this.finish());
+    this.leafBottom.addEventListener("animationend", (e) => {
+      if (e.animationName === "flip-up") this.finish();
+    });
   }
 
-  createHalf(position, isLeaf = false) {
+  createHalf(position: "top" | "bottom", isLeaf = false): HTMLElement {
     const half = document.createElement("div");
     half.className = `flip-half flip-half--${position}`;
     if (isLeaf) half.classList.add("flip-half--leaf");
@@ -42,28 +43,28 @@ export default class FlipDigit {
     return half;
   }
 
-  write(oldValue, newValue) {
-    this.top.firstChild.textContent = newValue;
-    this.bottom.firstChild.textContent = oldValue;
-    this.leafTop.firstChild.textContent = oldValue;
-    this.leafBottom.firstChild.textContent = newValue;
+  write(oldValue: string, newValue: string) {
+    (this.top.firstChild as HTMLSpanElement).textContent = newValue;
+    (this.bottom.firstChild as HTMLSpanElement).textContent = oldValue;
+    (this.leafTop.firstChild as HTMLSpanElement).textContent = oldValue;
+    (this.leafBottom.firstChild as HTMLSpanElement).textContent = newValue;
   }
 
   finish() {
     this.root.classList.remove("is-flipping");
-    this.bottom.firstChild.textContent = this.value;
+    (this.bottom.firstChild as HTMLSpanElement).textContent = this.value;
   }
 
-  set(newValue) {
-    newValue = String(newValue);
-    if (newValue === this.value) return;
+  set(newValue: string | number) {
+    const nextValue = String(newValue);
+    if (nextValue === this.value) return;
 
     // Si une animation est encore en cours, on la termine proprement
     if (this.root.classList.contains("is-flipping")) this.finish();
 
     const oldValue = this.value;
-    this.value = newValue;
-    this.write(oldValue, newValue);
+    this.value = nextValue;
+    this.write(oldValue, nextValue);
 
     // Relance l'animation CSS
     void this.root.offsetWidth;
