@@ -1,8 +1,9 @@
 @font-face {
     font-family: 'Megrim';
-    src: url('../assets/font/Megrim-Regular.ttf') format('ttf');
+    src: url('../assets/font/Megrim-Regular.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
+    font-display: swap;
 }
 
 :root {
@@ -12,6 +13,7 @@
   --active: #ffe9ea;
   --ink: #2f2f3a;
 
+  --font-size-label: 16px;
   --font-label: "Megrim", sans-serif;
   --font-digits: "Megrim", sans-serif;
 
@@ -43,17 +45,67 @@ body {
   background: var(--bg);
   color: var(--accent);
   font-family: var(--font-label);
-}
-.header {
-    display: flex;
+  font-size: var(--font-size-digits);
 }
 
-.header .icon {
-    width: 50px;
-    /* height: 12%; */
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-.header .logo {
-    width: 75px;
-    /* height: 12%; */
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
 }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 40px 48px 0;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.brand__logo {
+  width: 92px;
+  height: auto;
+  stroke: none;
+}
+
+.brand__name {
+  font-size: 17px;
+  font-weight: 700;
+  margin-top: -20px;
+}
+
+.tools {
+  display: flex;
+  gap: 22px;
+  padding-top: 18px;
+}
+
+.icon-btn img {
+  display: block;
+  width: 38px;
+  height: 38px;
+}
+
+.icon-btn:hover {
+  opacity: 0.75;
+}
+
+
