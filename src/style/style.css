@@ -218,3 +218,67 @@ button {
   position: absolute;
 }
 
+/************** CLOCK ************/
+
+.stage {
+  display: grid;
+  place-items: center;
+  padding: 0 24px;
+}
+
+.flip {
+  display: flex;
+  gap: 35px;
+}
+
+.card {
+  position: relative;
+  width: 222px;
+  height: 316px;
+  display: grid;
+  place-items: center;
+  background: var(--card);
+  border-radius: var(--radius-card);
+  font-family: var(--font-digits);
+  font-weight: 200;
+}
+
+/* Trait central du flip */
+.card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 3px;
+  background: var(--bg);
+  transform: translateY(-50%);
+}
+
+.card__digits {
+  font-size: 150px;
+  line-height: 1;
+  letter-spacing: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.card__label,
+.card__seconds {
+  position: absolute;
+  font-weight: 300;
+}
+
+.card__label {
+  top: 20px;
+  font-size: 18px;
+  text-transform: lowercase;
+}
+
+.card__label--left  { left: 16px; }
+.card__label--right { right: 16px; }
+
+.card__seconds {
+  right: 18px;
+  bottom: 22px;
+  font-size: 34px;
+}
