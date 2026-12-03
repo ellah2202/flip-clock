@@ -5,7 +5,7 @@ document.querySelector<HTMLElement>('.header')!.innerHTML = `
       <span class="brand__name">FifieClock</span>
     </a>
 
-    <nav class="tools" aria-label="Outils">
+    <div class="tools" aria-label="Outils">
         <button class="icon-btn" type="button" aria-label="Mode sombre">
             <img src="./src/assets/icon/moon.svg" class='icon ' alt="dark-mode-icon">
         </button>
@@ -15,7 +15,6 @@ document.querySelector<HTMLElement>('.header')!.innerHTML = `
         <button class="icon-btn" type="button" aria-label="Plein écran">
             <img src="./src/assets/icon/fullscreen.svg" class='icon ' alt="fullscreen-icon">
         </button>
-    </nav>
+    </div>
 `;
-
 
