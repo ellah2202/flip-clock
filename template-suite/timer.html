@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FifieClock - timer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Logo -->
+  <div class="logo">
+    <div class="logo-box"><span>10:25</span></div>
+    <p>FifieClock</p>
+  </div>
+
+  <!-- Icônes en haut à droite -->
+  <div class="top-icons">
+    <span title="Mode sombre">☾</span>
+    <span title="Mode clair">☀</span>
+    <span title="Plein écran">⛶</span>
+  </div>
+
+  <main class="timer">
+
+    <div class="flip-row">
+      <!-- Minutes -->
+      <div class="flip">
+        <span class="flip-label">min</span>
+        <span class="flip-number">00</span>
+      </div>
+
+      <!-- Secondes -->
+      <div class="flip">
+        <span class="flip-label">sec</span>
+        <span class="flip-number">51</span>
+        <span class="flip-sub">49</span>
+      </div>
+
+      <!-- Tours -->
+      <div class="laps">
+        <h2>laps</h2>
+        <ul>
+          <li><span>lap 3</span><span>00:12.40</span></li>
+          <li><span>lap 2</span><span>00:18.07</span></li>
+          <li><span>lap 1</span><span>00:20.55</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Boutons -->
+    <div class="controls">
+      <button class="btn-small" title="Reset">↺</button>
+      <button class="btn-start"><span>▶</span> start</button>
+      <button class="btn-lap"><span>⚑</span> lap</button>
+    </div>
+  </main>
+
+  <!-- Navigation du bas -->
+  <nav class="nav">
+    <a href="#"><span class="ico">🕒</span>clock</a>
+    <a href="index.html"><span class="ico">☑</span>check list</a>
+    <a href="pomodoro.html"><span class="ico">⏳</span>pomodoro</a>
+    <a href="timer.html" class="active"><span class="ico">⏱</span>timer</a>
+  </nav>
+
+</body>
+</html>

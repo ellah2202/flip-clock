@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FifieClock - pomodoro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Logo -->
+  <div class="logo">
+    <div class="logo-box"><span>10:25</span></div>
+    <p>FifieClock</p>
+  </div>
+
+  <!-- Icônes en haut à droite -->
+  <div class="top-icons">
+    <span title="Mode sombre">☾</span>
+    <span title="Mode clair">☀</span>
+    <span title="Plein écran">⛶</span>
+  </div>
+
+  <main class="pomodoro">
+
+    <!-- Onglets -->
+    <div class="tabs">
+      <a href="#" class="active">focus</a>
+      <a href="#">short break</a>
+      <a href="#">long break</a>
+    </div>
+
+    <!-- Cartes du minuteur -->
+    <div class="flip-row">
+      <div class="flip">
+        <span class="flip-label">focus</span>
+        <span class="flip-number">25</span>
+      </div>
+      <div class="flip">
+        <span class="flip-label">min · sec</span>
+        <span class="flip-number">00</span>
+      </div>
+    </div>
+
+    <!-- Boutons -->
+    <div class="controls">
+      <button class="btn-small" title="Reset">↺</button>
+      <button class="btn-start"><span>▶</span> start</button>
+      <button class="btn-small" title="Skip">⏭</button>
+    </div>
+
+    <!-- Points de progression -->
+    <div class="dots">
+      <span class="on"></span>
+      <span class="on"></span>
+      <span></span>
+      <span></span>
+    </div>
+  </main>
+
+  <!-- Navigation du bas -->
+  <nav class="nav">
+    <a href="#"><span class="ico">🕒</span>clock</a>
+    <a href="index.html"><span class="ico">☑</span>check list</a>
+    <a href="pomodoro.html" class="active"><span class="ico">⏳</span>pomodoro</a>
+    <a href="timer.html"><span class="ico">⏱</span>timer</a>
+  </nav>
+
+</body>
+</html>
