@@ -6,7 +6,7 @@ export default function Checklist() {
       <div class="checklist-card">
         <div class="checklist-card__header">
           <h1>Today's tasks</h1>
-          <span class="checklist-card__count">2 / 5 done</span>
+          <span class="checklist-card__count" id="stats">Done</span>
         </div>
 
         <div class="checklist-progress" aria-hidden="true">
@@ -19,16 +19,6 @@ export default function Checklist() {
         </div>
 
         <ul class="tasks" id="tasks-lists">
-          <li class="tasks__item is-done">
-            <span class="tasks__box is-checked" aria-hidden="true">✓</span>
-            <span class="tasks__label">Finish the report</span>
-            <button class="tasks__remove" type="button" aria-label="Remove task">✕</button>
-          </li>
-          <li class="tasks__item">
-            <span class="tasks__box" aria-hidden="true"></span>
-            <span class="tasks__label">Plan tomorrow</span>
-            <button class="tasks__remove" type="button" aria-label="Remove task">✕</button>
-          </li>
         </ul>
         <a href="#" class="checklist-clear">Clear completed</a>
       </div>

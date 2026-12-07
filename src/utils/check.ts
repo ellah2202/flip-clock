@@ -1,30 +1,33 @@
 import { getById } from "./tools";
 
+class Task {
+    static count: number = 0;
 
-interface Task {
     id: number;
     title: string;
-    completed: boolean;
+    isDone: boolean;
+
+    constructor(title: string) {
+        this.id = Task.count++;
+        this.title = title;
+        this.isDone = false;
+    }
 }
 
 const tasks: Task[] = [
-    {
-        id: 1,
-        title: "Learn TypeScript",
-        completed: false
-    },
-    {
-        id: 2,
-        title: "Build a Pomodoro",
-        completed: true
-    }
+  new Task("Learn TypeScript"),
+  new Task("Build a Pomodoro"),
 ];
 
-export function initTodo() {
-  // Save
+export function addItem( title : string)
+{
+  new Task(title);
+  tasks.push(new Task(title));
   localStorage.setItem("tasks", JSON.stringify(tasks));
+  displayTasks();
+}
 
-  // Load
+function displayTasks() {
   const savedTasks = localStorage.getItem("tasks");
 
   const myTasks: Task[] = savedTasks
@@ -33,12 +36,64 @@ export function initTodo() {
   
   for (let index = 0; index < myTasks.length; index++) {
     const element = myTasks[index];
+    if (element.isDone) 
+    {
+
+    }
+   
     getById("tasks-lists").innerHTML += `
-       <li class="tasks__item is-done">
-            <span class="tasks__box is-checked" aria-hidden="true">✓</span>
-            <span class="tasks__label">` + element.title + `</span>
-            <button class="tasks__remove" type="button" aria-label="Remove task">✕</button>
+        <li class="tasks__item">
+          <span class="tasks__box ` + (element.isDone? "isDone" : "") + `" aria-hidden="true"></span>
+          <span class="tasks__label">` + element.title + `</span>
+          <button class="tasks__remove" type="button" aria-label="Remove task">✕</button>
         </li>
     `;
   }
+}
+
+export function removeItem(id: number) {
+    const index = tasks.findIndex(task => task.id === id);
+
+    if (index !== -1) {
+        tasks.splice(index, 1);
+        displayTasks();
+    }
+}
+
+export function toggleIsDone() {
+  console.log("click");
+}
+
+export function initTodo() {
+  displayTasks();
+}
+
+export function clearDone() {
+  for (let index = 0; index < tasks.length; index++) {
+    const element = tasks[index];
+    if (element.isDone)
+      removeItem(element.id)
+  }
+}
+
+export function stat() {
+  const len = tasks.length;
+  const done = 0;
+  for (let index = 0; index < tasks.length; index++) {
+    const element = tasks[index];
+    if (element.isDone)
+      removeItem(element.id)
+  }
+  getById("stats").insertAdjacentHTML("afterbegin", done + " / " + len);
+}
+
+export function progressionLevel() {
+  const len = tasks.length;
+  const done = 0;
+  for (let index = 0; index < tasks.length; index++) {
+    const element = tasks[index];
+    if (element.isDone)
+      removeItem(element.id)
+  }
+  return ((100 * done)/len);
 }
