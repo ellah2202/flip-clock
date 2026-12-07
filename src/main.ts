@@ -6,6 +6,7 @@ import Checklist from "./pages/Checklist";
 import Pomodoro from "./pages/Pomodoro";
 import Timer from "./pages/Timer";
 import { initClock } from "./utils/clock";
+import { initTodo } from './utils/check';
 
 type Pages = "clock" | "checklist" | "pomodoro" | "timer";
 
@@ -41,6 +42,8 @@ function navigate(page: Pages) {
   if (page === "clock") {
     stopClock = initClock();
   }
+
+  initTodo();
 
   document.querySelectorAll(".dock__item").forEach((item) => {
     const link = item as HTMLAnchorElement;
