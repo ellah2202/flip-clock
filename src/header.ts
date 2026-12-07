@@ -49,9 +49,15 @@ themeToggle?.addEventListener("click", () => {
 });
 
 fullscreenToggle?.addEventListener("click", async () => {
-  if (!document.fullscreenElement) {
-    await document.documentElement.requestFullscreen();
-  } else {
-    await document.exitFullscreen();
+  try {
+    const content = document.querySelector<HTMLElement>("#content");
+
+    if (!document.fullscreenElement) {
+      await content?.requestFullscreen();
+    } else {
+      await document.exitFullscreen();
+    }
+  } catch (error) {
+    console.error("Fullscreen error:", error);
   }
 });
