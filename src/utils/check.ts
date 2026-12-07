@@ -44,24 +44,26 @@ function displayTasks() {
   }
 }
 
-export function addItem(title : string)
+function updateEverything()
 {
-  const trimmed = title.trim();
-  if (!trimmed) return;
-
-  tasks.push(new Task(trimmed));
   saveTasks();
   displayTasks();
   stat();
   progressionLevel();
 }
 
+export function addItem(title : string)
+{
+  const trimmed = title.trim();
+  if (!trimmed) return;
+
+  tasks.push(new Task(trimmed));
+  updateEverything()
+}
+
 export function removeItem(id: number) {
   tasks = tasks.filter((task) => task.id !== id);
-  saveTasks();
-  displayTasks();
-  stat();
-  progressionLevel();
+  updateEverything()
 }
 
 export function toggleIsDone(id: number) {
@@ -69,10 +71,7 @@ export function toggleIsDone(id: number) {
   if (!task) return;
 
   task.isDone = !task.isDone;
-  saveTasks();
-  displayTasks();
-  stat();
-  progressionLevel();
+ updateEverything()
 }
 
 export function initTodo() {
@@ -92,10 +91,7 @@ export function initTodo() {
 
 export function clearDone() {
   tasks = tasks.filter((task) => !task.isDone);
-  saveTasks();
-  displayTasks();
-  stat();
-  progressionLevel();
+  updateEverything()
 }
 
 export function stat() {

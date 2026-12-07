@@ -15,7 +15,7 @@ export default function Checklist() {
 
         <div class="checklist-add">
           <input type="text" id="inputField" placeholder="Add a task..." aria-label="Add a task" />
-          <button id="submitButton" type="button" aria-label="Add task">+</button>
+          <button id="submitButton" type="button" aria-label="Add task">✚</button>
         </div>
 
         <ul class="tasks" id="tasks-lists">
