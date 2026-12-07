@@ -6,15 +6,52 @@ document.querySelector<HTMLElement>('.header')!.innerHTML = `
     </a>
 
     <div class="tools" aria-label="Outils">
-        <button class="icon-btn" type="button" aria-label="Mode sombre">
-            <img src="./src/assets/icon/moon.svg" class='icon ' alt="dark-mode-icon">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Mode sombre">
+            <img id="theme-icon" src="./src/assets/icon/moon.svg" class='icon ' alt="theme-icon">
         </button>
         <button class="icon-btn" type="button" aria-label="Réglages">
             <img src="./src/assets/icon/settings.svg" class='icon ' alt="settings-icon">
         </button>
-        <button class="icon-btn" type="button" aria-label="Plein écran">
+        <button class="icon-btn" id="fullscreen-toggle" type="button" aria-label="Plein écran">
             <img src="./src/assets/icon/fullscreen.svg" class='icon ' alt="fullscreen-icon">
         </button>
     </div>
 `;
 
+const themeToggle = document.querySelector<HTMLButtonElement>("#theme-toggle");
+const themeIcon = document.querySelector<HTMLImageElement>("#theme-icon");
+const fullscreenToggle = document.querySelector<HTMLButtonElement>("#fullscreen-toggle");
+
+function applyTheme(theme: "light" | "dark") {
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem("theme", theme);
+
+  if (themeIcon) {
+    themeIcon.src = theme === "dark"
+      ? "./src/assets/icon/sun.svg"
+      : "./src/assets/icon/moon.svg";
+  }
+
+  if (themeToggle) {
+    themeToggle.setAttribute(
+      "aria-label",
+      theme === "dark" ? "Mode clair" : "Mode sombre"
+    );
+  }
+}
+
+const savedTheme = localStorage.getItem("theme");
+applyTheme(savedTheme === "dark" ? "dark" : "light");
+
+themeToggle?.addEventListener("click", () => {
+  const currentTheme = document.documentElement.getAttribute("data-theme");
+  applyTheme(currentTheme === "dark" ? "light" : "dark");
+});
+
+fullscreenToggle?.addEventListener("click", async () => {
+  if (!document.fullscreenElement) {
+    await document.documentElement.requestFullscreen();
+  } else {
+    await document.exitFullscreen();
+  }
+});

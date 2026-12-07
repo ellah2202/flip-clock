@@ -60,3 +60,16 @@ export function getDays(number: number) {
     if (number > 0 && number < 8)
         return days[number];
 }
+
+export function fullScreen() {
+    const docElm = document.documentElement as any;
+    if (docElm.requestFullscreen) {
+        docElm.requestFullscreen();
+    } else if (docElm.mozRequestFullScreen) { /* Firefox */
+        docElm.mozRequestFullScreen();
+    } else if (docElm.webkitRequestFullscreen) { /* Chrome, Safari and Opera */
+        docElm.webkitRequestFullscreen();
+    } else if (docElm.msRequestFullscreen) { /* IE/Edge */
+        docElm.msRequestFullscreen();
+    }
+}

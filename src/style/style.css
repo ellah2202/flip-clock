@@ -21,6 +21,14 @@
   --radius-dock: 14px;
 }
 
+:root[data-theme="dark"] {
+  --bg: #1f1d2a;
+  --card: #3a2f3a;
+  --accent: #ff9a9a;
+  --active: #4a3a40;
+  --ink: #f5f5f5;
+}
+
 * {
     padding: 0;
     margin: 0;
