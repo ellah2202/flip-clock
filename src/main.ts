@@ -6,7 +6,7 @@ import Checklist from "./pages/Checklist";
 import Pomodoro from "./pages/Pomodoro";
 import Timer from "./pages/Timer";
 import { initClock } from "./utils/clock";
-import { addItem, clearDone, initTodo, toggleIsDone } from "./utils/check";
+import { addItem, clearDone, initTodo, removeItem, toggleIsDone } from "./utils/check";
 
 type Pages = "clock" | "checklist" | "pomodoro" | "timer";
 
@@ -73,13 +73,20 @@ function navigate(page: Pages) {
 
     list?.addEventListener("click", (event) => {
       const target = event.target as HTMLElement;
-      const box = target.closest(".tasks__box");
-      if (!box || !list) return;
-      const item = box.closest(".tasks__item");
+      const item = target.closest<HTMLElement>(".tasks__item");
       if (!item) return;
-      const index = Array.from(list.children).indexOf(item);
-      if (index < 0) return;
-      toggleIsDone(index);
+
+      const id = Number(item.dataset.id);
+      if (Number.isNaN(id)) return;
+
+      if (target.closest(".tasks__remove")) {
+        removeItem(id);
+        return;
+      }
+
+      if (target.closest(".tasks__box") || target.closest(".tasks__label")) {
+        toggleIsDone(id);
+      }
     });
   }
 

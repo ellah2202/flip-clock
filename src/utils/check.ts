@@ -7,112 +7,112 @@ class Task {
     title: string;
     isDone: boolean;
 
-    constructor(title: string) {
-        this.id = Task.count++;
+    constructor(title: string, isDone = false, id?: number) {
+        this.id = id ?? Task.count++;
         this.title = title;
-        this.isDone = false;
+        this.isDone = isDone;
+        if (this.id >= Task.count) {
+            Task.count = this.id + 1;
+        }
     }
 }
 
-const tasks: Task[] = [
+let tasks: Task[] = [
   new Task("Learn TypeScript"),
   new Task("Build a Pomodoro"),
 ];
 
-export function addItem( title : string)
-{
-  new Task(title);
-  tasks.push(new Task(title));
+function saveTasks() {
   localStorage.setItem("tasks", JSON.stringify(tasks));
-  displayTasks();
 }
 
 function displayTasks() {
-  getById("tasks-lists").innerHTML += ``;
-  const savedTasks = localStorage.getItem("tasks");
+  const list = getById("tasks-lists");
+  if (!list) return;
 
-  const myTasks: Task[] = savedTasks
-      ? JSON.parse(savedTasks)
-      : [];
-  
-  for (let index = 0; index < myTasks.length; index++) {
-    const element = myTasks[index];
-    if (element.isDone) 
-    {
+  list.innerHTML = "";
 
-    }
-   
-    getById("tasks-lists").innerHTML += `
-        <li class="tasks__item">
-          <span class="tasks__box ` + (element.isDone? "isDone" : "") + `" aria-hidden="true"></span>
-          <span class="tasks__label">` + element.title + `</span>
+  for (let index = 0; index < tasks.length; index++) {
+    const element = tasks[index];
+    list.innerHTML += `
+        <li class="tasks__item ${element.isDone ? "is-done" : ""}" data-id="${element.id}">
+          <span class="tasks__box ${element.isDone ? "is-checked" : ""}" aria-hidden="true">${element.isDone ? "✓" : ""}</span>
+          <span class="tasks__label">${element.title}</span>
           <button class="tasks__remove" type="button" aria-label="Remove task">✕</button>
         </li>
     `;
   }
 }
 
-export function removeItem(id: number) {
-    const index = tasks.findIndex(task => task.id === id);
+export function addItem(title : string)
+{
+  const trimmed = title.trim();
+  if (!trimmed) return;
 
-    if (index !== -1) {
-        tasks.splice(index, 1);
-        displayTasks();
-    }
+  tasks.push(new Task(trimmed));
+  saveTasks();
+  displayTasks();
+  stat();
+  progressionLevel();
 }
 
-export function toggleIsDone(index: number) {
-  const task = tasks[index];
+export function removeItem(id: number) {
+  tasks = tasks.filter((task) => task.id !== id);
+  saveTasks();
+  displayTasks();
+  stat();
+  progressionLevel();
+}
+
+export function toggleIsDone(id: number) {
+  const task = tasks.find((t) => t.id === id);
   if (!task) return;
 
   task.isDone = !task.isDone;
-  localStorage.setItem("tasks", JSON.stringify(tasks));
-
-  const list = getById("tasks-lists");
-  const item = list?.children[index] as HTMLElement | undefined;
-  const box = item?.querySelector(".tasks__box") as HTMLElement | null;
-  const label = item?.querySelector(".tasks__label");
-
-  if (item && box) {
-    item.classList.toggle("is-done", task.isDone);
-    box.classList.toggle("is-checked", task.isDone);
-    box.textContent = task.isDone ? "✓" : "";
-  }
-
-  // keep label reference used (no-op) to avoid unused warning in some setups
-  void label;
+  saveTasks();
+  displayTasks();
+  stat();
+  progressionLevel();
 }
 
 export function initTodo() {
+  const savedTasks = localStorage.getItem("tasks");
+
+  if (savedTasks) {
+    const parsed: Task[] = JSON.parse(savedTasks);
+    tasks = parsed.map((task) => new Task(task.title, task.isDone, task.id));
+  } else {
+    saveTasks();
+  }
+
   displayTasks();
+  stat();
+  progressionLevel();
 }
 
 export function clearDone() {
-  for (let index = 0; index < tasks.length; index++) {
-    const element = tasks[index];
-    if (element.isDone)
-      removeItem(element.id)
-  }
+  tasks = tasks.filter((task) => !task.isDone);
+  saveTasks();
+  displayTasks();
+  stat();
+  progressionLevel();
 }
 
 export function stat() {
   const len = tasks.length;
-  const done = 0;
-  for (let index = 0; index < tasks.length; index++) {
-    const element = tasks[index];
-    if (element.isDone)
-      removeItem(element.id)
-  }
-  getById("stats").insertAdjacentHTML("afterbegin", done + " / " + len);
+  const done = tasks.filter((task) => task.isDone).length;
+
+  const stats = getById("stats");
+  if (stats) stats.textContent = `${done} / ${len} done`;
 }
 
 export function progressionLevel() {
   const len = tasks.length;
-  const done = 0;
-  for (let index = 0; index < tasks.length; index++) {
-    const element = tasks[index];
-    if (element.isDone)
-      removeItem(element.id)
-  }
-  return ((100 * done)/len);
+  const done = tasks.filter((task) => task.isDone).length;
+  const percent = len === 0 ? 0 : (100 * done) / len;
+
+  const bar = document.querySelector<HTMLElement>(".checklist-progress__bar");
+  if (bar) bar.style.width = `${percent}%`;
+
+  return percent;
 }
