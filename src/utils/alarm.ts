@@ -1,3 +1,5 @@
+const timeUpSound = new URL("../assets/song/time-up.mp3", import.meta.url).href;
+
 class Alarm {
     private audio: HTMLAudioElement;
 
@@ -15,3 +17,5 @@ class Alarm {
         this.audio.currentTime = 0;
     }
 }
+
+export const alarm = new Alarm(timeUpSound);
