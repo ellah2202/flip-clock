@@ -6,7 +6,7 @@ import Checklist from "./pages/Checklist";
 import Pomodoro from "./pages/Pomodoro";
 import Timer from "./pages/Timer";
 import { initClock } from "./utils/clock";
-import { initTodo } from './utils/check';
+import { addItem, clearDone, initTodo, toggleIsDone } from "./utils/check";
 
 type Pages = "clock" | "checklist" | "pomodoro" | "timer";
 
@@ -43,7 +43,45 @@ function navigate(page: Pages) {
     stopClock = initClock();
   }
 
-  initTodo();
+  if (page === "checklist") {
+    initTodo();
+
+    const input = document.querySelector<HTMLInputElement>("#inputField");
+    const submit = document.querySelector<HTMLButtonElement>("#submitButton");
+    const clear = document.querySelector<HTMLAnchorElement>(".checklist-clear");
+    const list = document.querySelector<HTMLUListElement>("#tasks-lists");
+
+    submit?.addEventListener("click", () => {
+      const title = input?.value.trim() ?? "";
+      if (!title) return;
+      addItem(title);
+      if (input) input.value = "";
+    });
+
+    input?.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter") return;
+      const title = input.value.trim();
+      if (!title) return;
+      addItem(title);
+      input.value = "";
+    });
+
+    clear?.addEventListener("click", (event) => {
+      event.preventDefault();
+      clearDone();
+    });
+
+    list?.addEventListener("click", (event) => {
+      const target = event.target as HTMLElement;
+      const box = target.closest(".tasks__box");
+      if (!box || !list) return;
+      const item = box.closest(".tasks__item");
+      if (!item) return;
+      const index = Array.from(list.children).indexOf(item);
+      if (index < 0) return;
+      toggleIsDone(index);
+    });
+  }
 
   document.querySelectorAll(".dock__item").forEach((item) => {
     const link = item as HTMLAnchorElement;

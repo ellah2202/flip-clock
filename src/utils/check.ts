@@ -28,6 +28,7 @@ export function addItem( title : string)
 }
 
 function displayTasks() {
+  getById("tasks-lists").innerHTML += ``;
   const savedTasks = localStorage.getItem("tasks");
 
   const myTasks: Task[] = savedTasks
@@ -60,8 +61,26 @@ export function removeItem(id: number) {
     }
 }
 
-export function toggleIsDone() {
-  console.log("click");
+export function toggleIsDone(index: number) {
+  const task = tasks[index];
+  if (!task) return;
+
+  task.isDone = !task.isDone;
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+
+  const list = getById("tasks-lists");
+  const item = list?.children[index] as HTMLElement | undefined;
+  const box = item?.querySelector(".tasks__box") as HTMLElement | null;
+  const label = item?.querySelector(".tasks__label");
+
+  if (item && box) {
+    item.classList.toggle("is-done", task.isDone);
+    box.classList.toggle("is-checked", task.isDone);
+    box.textContent = task.isDone ? "✓" : "";
+  }
+
+  // keep label reference used (no-op) to avoid unused warning in some setups
+  void label;
 }
 
 export function initTodo() {
