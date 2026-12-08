@@ -1,5 +1,3 @@
-type Pages = "clock" | "checklist" | "pomodoro" | "timer";
-
 export default function Navbar() {
   return `
     <nav class="dock" aria-label="Modes">
