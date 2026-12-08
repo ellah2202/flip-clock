@@ -104,7 +104,6 @@ export function initPomodoro() {
     isRunning = false;
     endAt = null;
     stopInterval();
-    alarm.stop();
     syncTime();
     render();
     saveState();
@@ -135,8 +134,8 @@ export function initPomodoro() {
     remainingSeconds = 0;
     syncTime();
     render();
-    alarm.play();
     nextMode();
+    alarm.play();
   }
 
   function syncRunningTime() {
@@ -160,6 +159,8 @@ export function initPomodoro() {
     if (isRunning) return;
     if (remainingSeconds <= 0) return;
 
+    // Démarrer le cycle suivant acquitte et coupe la sonnerie.
+    alarm.stop();
     isRunning = true;
     endAt = Date.now() + remainingSeconds * 1000;
     stopInterval();
@@ -229,6 +230,7 @@ export function initPomodoro() {
       event.preventDefault();
       const mode = tab.dataset.mode as Mode | undefined;
       if (!mode || !(mode in MODES)) return;
+      alarm.stop();
       setMode(mode);
     };
     tab.addEventListener("click", handler);
