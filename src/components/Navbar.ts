@@ -1,20 +1,30 @@
+import clockUrl from "../assets/icon/clock.svg";
+import checkboxUrl from "../assets/icon/checkbox.svg";
+import hourglassUrl from "../assets/icon/hourglass.svg";
+import stopwatchUrl from "../assets/icon/stopwatch.svg";
+import countdownUrl from "../assets/icon/countdown.svg";
+
 export default function Navbar() {
   return `
     <nav class="dock" aria-label="Modes">
       <a class="dock__item" href="#clock" data-page="clock">
-        <img src="./src/assets/icon/clock.svg" alt="" />
+        <img src="${clockUrl}" alt="" />
         <span>Clock</span>
       </a>
       <a class="dock__item" href="#checklist" data-page="checklist">
-        <img src="./src/assets/icon/checkbox.svg" alt="" />
+        <img src="${checkboxUrl}" alt="" />
         <span>Checklist</span>
       </a>
       <a class="dock__item" href="#pomodoro" data-page="pomodoro">
-        <img src="./src/assets/icon/hourglass.svg" alt="" />
+        <img src="${hourglassUrl}" alt="" />
         <span>Pomodoro</span>
       </a>
       <a class="dock__item" href="#timer" data-page="timer">
-        <img src="./src/assets/icon/stopwatch.svg" alt="" />
+        <img src="${stopwatchUrl}" alt="" />
+        <span>Timer</span>
+      </a>
+      <a class="dock__item" href="#timer" data-page="countdown">
+        <img src="${countdownUrl}" alt="" />
         <span>Timer</span>
       </a>
     </nav>

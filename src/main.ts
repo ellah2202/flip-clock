@@ -8,14 +8,16 @@ import Timer from "./pages/Timer";
 import { initClock } from "./utils/clock";
 import { initPomodoro } from "./utils/pomodoro";
 import { addItem, clearDone, initTodo, removeItem, toggleIsDone } from "./utils/check";
+import CountDown from './pages/CountDown';
 
-type Pages = "clock" | "checklist" | "pomodoro" | "timer";
+type Pages = "clock" | "checklist" | "pomodoro" | "timer" | "countdown";
 
 const pages: Record<Pages, () => string> = {
   clock: Clock,
   checklist: Checklist,
   pomodoro: Pomodoro,
   timer: Timer,
+  countdown : CountDown
 };
 
 const app = document.querySelector<HTMLDivElement>("#app")!;

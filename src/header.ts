@@ -1,19 +1,24 @@
+import logoUrl from "./assets/logo.png";
+import moonUrl from "./assets/icon/moon.svg";
+import sunUrl from "./assets/icon/sun.svg";
+import settingsUrl from "./assets/icon/settings.svg";
+import fullscreenUrl from "./assets/icon/fullscreen.svg";
 
 document.querySelector<HTMLElement>('.header')!.innerHTML = `
     <a class="brand" href="#" aria-label="FifieClock">
-      <img  class="brand__logo" src="./src/assets/logo.png" alt="Logo" class='icon'>
+      <img  class="brand__logo" src="${logoUrl}" alt="Logo" class='icon'>
       <span class="brand__name">FifieClock</span>
     </a>
 
     <div class="tools" aria-label="Outils">
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Mode sombre">
-            <img id="theme-icon" src="./src/assets/icon/moon.svg" class='icon ' alt="theme-icon">
+            <img id="theme-icon" src="${moonUrl}" class='icon ' alt="theme-icon">
         </button>
         <button class="icon-btn" type="button" aria-label="Réglages">
-            <img src="./src/assets/icon/settings.svg" class='icon ' alt="settings-icon">
+            <img src="${settingsUrl}" class='icon ' alt="settings-icon">
         </button>
         <button class="icon-btn" id="fullscreen-toggle" type="button" aria-label="Plein écran">
-            <img src="./src/assets/icon/fullscreen.svg" class='icon ' alt="fullscreen-icon">
+            <img src="${fullscreenUrl}" class='icon ' alt="fullscreen-icon">
         </button>
     </div>
 `;
@@ -27,9 +32,7 @@ function applyTheme(theme: "light" | "dark") {
   localStorage.setItem("theme", theme);
 
   if (themeIcon) {
-    themeIcon.src = theme === "dark"
-      ? "./src/assets/icon/sun.svg"
-      : "./src/assets/icon/moon.svg";
+    themeIcon.src = theme === "dark" ? sunUrl : moonUrl;
   }
 
   if (themeToggle) {
