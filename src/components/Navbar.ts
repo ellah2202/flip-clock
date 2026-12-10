@@ -8,23 +8,23 @@ export default function Navbar() {
   return `
     <nav class="dock" aria-label="Modes">
       <a class="dock__item" href="#clock" data-page="clock">
-        <img src="${clockUrl}" alt="" />
+        <span class="icon-mask" style="--icon-src: url('${clockUrl}')" aria-hidden="true"></span>
         <span>Clock</span>
       </a>
       <a class="dock__item" href="#checklist" data-page="checklist">
-        <img src="${checkboxUrl}" alt="" />
+        <span class="icon-mask" style="--icon-src: url('${checkboxUrl}')" aria-hidden="true"></span>
         <span>Checklist</span>
       </a>
       <a class="dock__item" href="#pomodoro" data-page="pomodoro">
-        <img src="${hourglassUrl}" alt="" />
+        <span class="icon-mask" style="--icon-src: url('${hourglassUrl}')" aria-hidden="true"></span>
         <span>Pomodoro</span>
       </a>
       <a class="dock__item" href="#timer" data-page="timer">
-        <img src="${stopwatchUrl}" alt="" />
+        <span class="icon-mask" style="--icon-src: url('${stopwatchUrl}')" aria-hidden="true"></span>
         <span>StopWatch</span>
       </a>
       <a class="dock__item" href="#timer" data-page="countdown">
-        <img src="${countdownUrl}" alt="" />
+        <span class="icon-mask" style="--icon-src: url('${countdownUrl}')" aria-hidden="true"></span>
         <span>CountDown</span>
       </a>
     </nav>

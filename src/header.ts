@@ -3,6 +3,7 @@ import moonUrl from "./assets/icon/moon.svg";
 import sunUrl from "./assets/icon/sun.svg";
 import settingsUrl from "./assets/icon/settings.svg";
 import fullscreenUrl from "./assets/icon/fullscreen.svg";
+import { initSettingsDrawer } from "./components/SettingDrawer";
 
 document.querySelector<HTMLElement>('.header')!.innerHTML = `
     <a class="brand" href="#" aria-label="FifieClock">
@@ -12,19 +13,21 @@ document.querySelector<HTMLElement>('.header')!.innerHTML = `
 
     <div class="tools" aria-label="Outils">
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Mode sombre">
-            <img id="theme-icon" src="${moonUrl}" class='icon ' alt="theme-icon">
+            <span id="theme-icon" class="icon-mask" style="--icon-src: url('${moonUrl}')" aria-hidden="true"></span>
         </button>
-        <button class="icon-btn" type="button" aria-label="Réglages">
-            <img src="${settingsUrl}" class='icon ' alt="settings-icon">
+        <button class="icon-btn" id="settings-toggle" type="button" aria-label="Réglages" aria-haspopup="dialog" aria-controls="settings-drawer">
+            <span class="icon-mask" style="--icon-src: url('${settingsUrl}')" aria-hidden="true"></span>
         </button>
         <button class="icon-btn" id="fullscreen-toggle" type="button" aria-label="Plein écran">
-            <img src="${fullscreenUrl}" class='icon ' alt="fullscreen-icon">
+            <span class="icon-mask" style="--icon-src: url('${fullscreenUrl}')" aria-hidden="true"></span>
         </button>
     </div>
 `;
 
+initSettingsDrawer();
+
 const themeToggle = document.querySelector<HTMLButtonElement>("#theme-toggle");
-const themeIcon = document.querySelector<HTMLImageElement>("#theme-icon");
+const themeIcon = document.querySelector<HTMLElement>("#theme-icon");
 const fullscreenToggle = document.querySelector<HTMLButtonElement>("#fullscreen-toggle");
 
 function applyTheme(theme: "light" | "dark") {
@@ -32,7 +35,8 @@ function applyTheme(theme: "light" | "dark") {
   localStorage.setItem("theme", theme);
 
   if (themeIcon) {
-    themeIcon.src = theme === "dark" ? sunUrl : moonUrl;
+    const iconUrl = theme === "dark" ? sunUrl : moonUrl;
+    themeIcon.style.setProperty("--icon-src", `url('${iconUrl}')`);
   }
 
   if (themeToggle) {
