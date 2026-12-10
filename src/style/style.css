@@ -691,7 +691,13 @@ section {
   margin-bottom: 8px;
 }
 
+.laps-list {
+  height: 250px;
+  overflow-y: auto;
+}
+
 .timer-laps__list {
+  padding: 0 14px 0 0;
   list-style: none;
 }
 

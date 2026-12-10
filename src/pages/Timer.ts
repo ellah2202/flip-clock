@@ -15,11 +15,12 @@ export default function Timer() {
 
         <div class="timer-laps">
           <h2 class="timer-laps__title">laps</h2>
-          <ul class="timer-laps__list">
-            <li class="timer-laps__item"><span>lap 3</span><span>00:12.40</span></li>
-            <li class="timer-laps__item"><span>lap 2</span><span>00:18.07</span></li>
-            <li class="timer-laps__item"><span>lap 1</span><span>00:20.55</span></li>
-          </ul>
+          <div class="laps-list">
+            <ul class="timer-laps__list">
+              <li class="timer-laps__item"><span>lap 3</span><span>00:12.40</span></li>
+              <li class="timer-laps__item"><span>lap 2</span><span>00:18.07</span></li>
+            </ul>
+          </div>
         </div>
       </div>
 
