@@ -32,6 +32,7 @@ app.innerHTML = `
 
 let stopClock: (() => void) | null = null;
 let stopPomodoro: (() => void) | null = null;
+let stopTimer: (() => void) | null = null;
 
 function navigate(page: Pages) {
   const content = document.querySelector<HTMLElement>("#content")!;
@@ -47,6 +48,11 @@ function navigate(page: Pages) {
     stopPomodoro = null;
   }
 
+  if (stopTimer) {
+    stopTimer();
+    stopTimer = null;
+  }
+
   content.innerHTML = pages[page]();
 
   if (page === "clock") {
@@ -58,8 +64,7 @@ function navigate(page: Pages) {
   }
 
   if (page === "timer") {
-    const stopTimer = initTimer();
-    stopPomodoro = stopTimer;
+    stopTimer = initTimer();
   }
 
   if (page === "checklist") {

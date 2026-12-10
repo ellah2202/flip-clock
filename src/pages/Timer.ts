@@ -2,25 +2,24 @@ export default function Timer() {
   return `
     <section class="page-timer" aria-label="Timer">
       
-    <h1> Timer </h1>
+    <h1> STOP WATCH </h1>
 
     <div class="timer-row">
         <div class="timer-card">
           <span class="timer-card__label">min</span>
-          <span class="timer-card__number" id="timer-min"></span>
+          <span class="timer-card__number" id="timer-min">00</span>
         </div>
 
         <div class="timer-card">
           <span class="timer-card__label">sec</span>
-          <span class="timer-card__number" id="timer-sec">51</span>
-          <span class="timer-card__sub" id="timer-ms">49</span>
+          <span class="timer-card__number" id="timer-sec">00</span>
+          <span class="timer-card__sub" id="timer-ms">00</span>
         </div>
 
         <div class="timer-laps">
           <h2 class="timer-laps__title">laps</h2>
           <div class="laps-list">
             <ul class="timer-laps__list" id="lap-lists">
-              <li class="timer-laps__item"><span>Lap name</span><span>MM:SS.MS</span></li>
             </ul>
           </div>
         </div>

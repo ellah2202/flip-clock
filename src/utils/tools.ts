@@ -74,11 +74,21 @@ export function fullScreen() {
     }
 }
 
-export function getTimestamp() {
-    // return timestamp for lap time in format mm:ss.ms
-    const now = new Date();
-    const minutes = String(now.getMinutes()).padStart(2, "0");
-    const seconds = String(now.getSeconds()).padStart(2, "0");
-    const milliseconds = String(now.getMilliseconds() / 10).padStart(2, "0");
-    return `${minutes}:${seconds}.${milliseconds}`;
+export function getTime(elapsedMs: number) {
+  const totalCentiseconds = Math.floor(elapsedMs / 10);
+  const centiseconds = totalCentiseconds % 100;
+  const totalSeconds = Math.floor(totalCentiseconds / 100);
+  const seconds = totalSeconds % 60;
+  const minutes = Math.floor(totalSeconds / 60);
+
+  return {
+    minutes: String(minutes).padStart(2, "0"),
+    seconds: String(seconds).padStart(2, "0"),
+    centiseconds: String(centiseconds).padStart(2, "0"),
+  };
+}
+
+export function getTimestamp(elapsedMs: number) {
+  const { minutes, seconds, centiseconds } = getTime(elapsedMs);
+  return `${minutes}:${seconds}.${centiseconds}`;
 }
