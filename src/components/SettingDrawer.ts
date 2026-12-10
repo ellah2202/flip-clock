@@ -181,7 +181,7 @@ export default function SettingsDrawer() {
   `;
 }
 
-const CUSTOM_VARS = ["--bg", "--card", "--accent", "--active", "--ink"];
+const CUSTOM_VARS = ["--custom-accent", "--custom-bg"];
 
 function clearCustomPalette() {
   CUSTOM_VARS.forEach((name) =>
@@ -200,13 +200,10 @@ function applyNamedPalette(name: string) {
 }
 
 function applyCustomPalette(accent: string, bg: string) {
-  delete document.documentElement.dataset.palette;
-
-  const style = document.documentElement.style;
-  style.setProperty("--bg", bg);
-  style.setProperty("--accent", accent);
-  style.setProperty("--card", `color-mix(in srgb, ${accent} 20%, ${bg})`);
-  style.setProperty("--active", `color-mix(in srgb, ${accent} 10%, ${bg})`);
+  const root = document.documentElement;
+  root.dataset.palette = "custom";
+  root.style.setProperty("--custom-accent", accent);
+  root.style.setProperty("--custom-bg", bg);
 }
 
 function selectGroup(container: ParentNode, selector: string, active: Element | null) {

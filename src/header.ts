@@ -1,13 +1,23 @@
-import logoUrl from "./assets/logo.png";
+import logoMarkup from "./assets/logo.svg?raw";
 import moonUrl from "./assets/icon/moon.svg";
-import sunUrl from "./assets/icon/sun.svg";
+import sunUrl from "./assets/icon/sun.svg?no-inline";
 import settingsUrl from "./assets/icon/settings.svg";
 import fullscreenUrl from "./assets/icon/fullscreen.svg";
 import { initSettingsDrawer } from "./components/SettingDrawer";
 
+// Le logo est injecté en SVG inline pour que ses couleurs suivent le thème.
+const themedLogo = logoMarkup
+  .replace(/<metadata[\s\S]*?<\/metadata>/i, "")
+  .replaceAll("#FF8485", "var(--accent)")
+  .replaceAll("#FED9D9", "var(--card)")
+  .replaceAll("#3C3C46", "var(--ink)")
+  .replaceAll("#3D3D47", "var(--ink)")
+  .replaceAll("#29282E", "var(--ink)")
+  .replace("<svg ", '<svg class="brand__logo" aria-hidden="true" focusable="false" ');
+
 document.querySelector<HTMLElement>('.header')!.innerHTML = `
     <a class="brand" href="#" aria-label="FifieClock">
-      <img  class="brand__logo" src="${logoUrl}" alt="Logo" class='icon'>
+      ${themedLogo}
       <span class="brand__name">FifieClock</span>
     </a>
 
@@ -48,7 +58,14 @@ function applyTheme(theme: "light" | "dark") {
 }
 
 const savedTheme = localStorage.getItem("theme");
-applyTheme(savedTheme === "dark" ? "dark" : "light");
+const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+applyTheme(
+  savedTheme === "dark" || savedTheme === "light"
+    ? savedTheme
+    : prefersDark
+      ? "dark"
+      : "light"
+);
 
 themeToggle?.addEventListener("click", () => {
   const currentTheme = document.documentElement.getAttribute("data-theme");

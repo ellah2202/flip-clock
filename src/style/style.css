@@ -7,6 +7,8 @@
 }
 
 :root {
+  color-scheme: light;
+
   --bg: #ffffff;
   --card: #fddadc;
   --accent: #ff8585;
@@ -53,7 +55,16 @@
   --ink: #3a3226;
 }
 
+:root[data-palette="custom"] {
+  --bg: var(--custom-bg, #ffffff);
+  --accent: var(--custom-accent, #ff8585);
+  --card: color-mix(in srgb, var(--custom-accent, #ff8585) 20%, var(--custom-bg, #ffffff));
+  --active: color-mix(in srgb, var(--custom-accent, #ff8585) 10%, var(--custom-bg, #ffffff));
+}
+
 :root[data-theme="dark"] {
+  color-scheme: dark;
+
   --bg: #1f1d2a;
   --card: #3a2f3a;
   --accent: #ff9a9a;
@@ -493,8 +504,8 @@ section {
 }
 
 .tasks__box.is-checked {
-  background: #fea3a3;
-  border-color: #fea3a3;
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .tasks__label {
