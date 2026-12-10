@@ -4,20 +4,19 @@ export default function Timer() {
       <div class="timer-row">
         <div class="timer-card">
           <span class="timer-card__label">min</span>
-          <span class="timer-card__number">00</span>
+          <span class="timer-card__number" id="timer-min"></span>
         </div>
 
         <div class="timer-card">
           <span class="timer-card__label">sec</span>
-          <span class="timer-card__number">51</span>
-          <span class="timer-card__sub">49</span>
+          <span class="timer-card__number" id="timer-sec">51</span>
+          <span class="timer-card__sub" id="timer-ms">49</span>
         </div>
 
         <div class="timer-laps">
           <h2 class="timer-laps__title">laps</h2>
           <div class="laps-list">
-            <ul class="timer-laps__list">
-              <li class="timer-laps__item"><span>lap 3</span><span>00:12.40</span></li>
+            <ul class="timer-laps__list" id="lap-lists">
               <li class="timer-laps__item"><span>lap 2</span><span>00:18.07</span></li>
             </ul>
           </div>

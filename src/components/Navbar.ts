@@ -25,7 +25,7 @@ export default function Navbar() {
       </a>
       <a class="dock__item" href="#timer" data-page="countdown">
         <img src="${countdownUrl}" alt="" />
-        <span>Timer</span>
+        <span>CountDown</span>
       </a>
     </nav>
   `;
