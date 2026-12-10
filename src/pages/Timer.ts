@@ -1,7 +1,10 @@
 export default function Timer() {
   return `
     <section class="page-timer" aria-label="Timer">
-      <div class="timer-row">
+      
+    <h1> Timer </h1>
+
+    <div class="timer-row">
         <div class="timer-card">
           <span class="timer-card__label">min</span>
           <span class="timer-card__number" id="timer-min"></span>
@@ -17,7 +20,7 @@ export default function Timer() {
           <h2 class="timer-laps__title">laps</h2>
           <div class="laps-list">
             <ul class="timer-laps__list" id="lap-lists">
-              <li class="timer-laps__item"><span>lap 2</span><span>00:18.07</span></li>
+              <li class="timer-laps__item"><span>Lap name</span><span>MM:SS.MS</span></li>
             </ul>
           </div>
         </div>

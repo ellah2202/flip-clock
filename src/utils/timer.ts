@@ -5,10 +5,12 @@ class TimerLap {
     static count: number = 0;
 
     id: number;
+    name: string;
     timeStamps: string;
 
-    constructor (id?: number) {
+    constructor (id?: number, name?: string) {
         this.id = id ?? TimerLap.count++;
+        this.name = name ?? "Lap" + id;
         this.timeStamps = getTimestamp();
         if (this.id >= TimerLap.count) {
             TimerLap.count = this.id + 1;
@@ -46,11 +48,16 @@ export function displayLaps () {
         const element = laps[index];
         list.innerHTML += `
             <li class="timer-laps__item">
-                <span> Lap ${element.id} </span>
+                <span> Lap ${element.name} </span>
                 <span> ${element.timeStamps} </span>
             </li>
         `;
     }
+}
+
+export function editLapName(id : number, newName : string) {
+    console.log (id ,":", newName);
+    //in progress
 }
 
 export function setLap() {
