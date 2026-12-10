@@ -21,6 +21,9 @@
 
   --radius-card: 22px;
   --radius-dock: 14px;
+
+  /* Teinte du cadran du logo : identique en clair comme en sombre. */
+  --logo-face: #FED9D9;
 }
 
 :root[data-palette="green"] {
@@ -384,6 +387,46 @@ section {
   font-size: 34px;
 }
 
+/* Réglages de l'horloge */
+.page-clock .card {
+  width: calc(222px * var(--clock-scale, 1));
+  height: calc(316px * var(--clock-scale, 1));
+  border-radius: var(--clock-radius, var(--radius-card));
+  transition: width 0.2s ease, height 0.2s ease, border-radius 0.2s ease;
+}
+
+.page-clock .card__digits {
+  font-size: calc(150px * var(--clock-scale, 1));
+}
+
+.page-clock .card__seconds {
+  right: calc(18px * var(--clock-scale, 1));
+  bottom: calc(22px * var(--clock-scale, 1));
+  font-size: calc(34px * var(--clock-scale, 1));
+}
+
+.card__period {
+  position: absolute;
+  right: 18px;
+  bottom: 22px;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  opacity: 0.65;
+}
+
+:root[data-clock-format="24"] .page-clock .card__period {
+  display: none;
+}
+
+:root[data-clock-seconds="false"] .page-clock .card__seconds {
+  display: none;
+}
+
+:root[data-clock-date="false"] .page-clock .card__label {
+  display: none;
+}
+
 /******** Checklist ********/
 
 .page-checklist {
@@ -641,7 +684,10 @@ section {
 
 .pomodoro-dots {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
+  max-width: 320px;
   margin-top: -14px;
 }
 
@@ -1131,7 +1177,8 @@ body.is-drawer-open {
   width: 42px;
   height: 24px;
   border-radius: 999px;
-  background: var(--card);
+  background: color-mix(in srgb, var(--card) 70%, var(--bg));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent);
   transition: background 0.2s ease;
 }
 
@@ -1143,9 +1190,9 @@ body.is-drawer-open {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--bg);
+  background: color-mix(in srgb, var(--ink) 45%, var(--bg));
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
 .switch input:checked + .switch__track {
@@ -1154,7 +1201,7 @@ body.is-drawer-open {
 
 .switch input:checked + .switch__track::after {
   transform: translateX(18px);
-  background: #fff;
+  background: var(--bg);
 }
 
 .switch input:focus-visible + .switch__track {
@@ -1326,5 +1373,158 @@ body.is-drawer-open {
   .switch__track,
   .switch__track::after {
     transition: none;
+  }
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+
+  body {
+    --font-size-digits: calc(var(--font-size-digits, 1rem) * 0.85);
+  }
+
+  .brand__logo {
+    width: 64px;
+    height: auto;
+  }
+
+  .card {
+    width: 160px;
+    height: 228px;
+  }
+
+  .card__digits {
+    font-size: calc(120px * var(--clock-scale, 1));
+  }
+
+  .card__seconds {
+    font-size: calc(24px * var(--clock-scale, 1));
+  }
+
+  .card__label {
+    font-size: calc(12px * var(--clock-scale, 1));
+  }
+
+  .card__label--left,
+  .card__label--right {
+    left: 8px;
+    right: 8px;
+  }
+
+  .pomodoro-card__label {
+    font-size: 12px;
+  }
+
+  .pomodoro-card__number {
+    font-size: 60px;
+  }
+
+  .pomodoro-dots__dot {
+    width: 10px;
+    height: 10px;
+  }
+
+  .stepper__btn {
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+  }
+
+  .stepper__value {
+    min-width: 20px;
+    font-size: 12px;
+  }
+
+  .stepper__unit {
+    min-width: 20px;
+    font-size: 10px;
+  }
+
+  .pomodoro-btn {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  .pomodoro-btn--start {
+    width: 120px;
+  }
+
+  .settings {
+    width: 100%;
+    margin: 12px;
+  }
+
+  .settings__head {
+    padding: 12px 14px 0;
+  }
+
+  .settings__scroll {
+    gap: 16px;
+    padding: 12px 14px 16px;
+  }
+
+  .settings__foot {
+    padding: 10px 14px;
+  }
+
+  .swatch {
+    width: 32px;
+    height: 32px;
+  }
+
+  .preset {
+    padding: 8px 8px;
+    font-size: 11px;
+  }
+
+  .switch__track {
+    width: 32px;
+    height: 18px;
+  }
+
+  .switch__track::after {
+    width: 12px;
+    height: 12px;
+    top: 2px;
+    left: 2px;
+  }
+
+  .switch input:checked + .switch__track::after {
+    transform: translateX(12px);
+  }
+
+  .pomodoro-custom {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .preset-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .preset {
+    width: 100%;
+    margin-bottom: 6px;
+  }
+
+  .pomodoro-tabs__tab {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+
+  .dock {
+    padding: 12px 8px;
+  }
+
+  .dock__item span {
+    display: none;
+  }
+
+  .icon-mask {
+    width: 32px;
+    height: 28px;
   }
 }

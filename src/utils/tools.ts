@@ -52,12 +52,12 @@ export function setFlipEffect(id: string, getValue: () => string) {
 }
 
 export function getMonths(number: number) {
-    if (number > 0 && number < 12)
+    if (number >= 0 && number < 12)
         return months[number];
 }
 
 export function getDays(number: number) {
-    if (number > 0 && number < 8)
+    if (number >= 0 && number < 7)
         return days[number];
 }
 

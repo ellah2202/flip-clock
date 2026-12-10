@@ -7,6 +7,7 @@ export default function Clock() {
           <span id="months"></span>
         </p>
         <span class="card__digits" id="hours"></span>
+        <span class="card__period" id="period"></span>
       </div>
 
       <div class="card">

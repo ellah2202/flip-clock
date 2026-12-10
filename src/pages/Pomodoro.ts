@@ -1,4 +1,12 @@
+import { getSettings } from "../utils/settings";
+
 export default function Pomodoro() {
+  const sessions = Math.max(1, getSettings().pomodoro.sessions);
+  const dots = Array.from(
+    { length: sessions },
+    (_, index) => `<span class="pomodoro-dots__dot" data-dot="${index}"></span>`
+  ).join("");
+
   return `
     <section class="page-pomodoro" aria-label="Pomodoro">
       <div class="pomodoro-tabs" aria-label="Mode">
@@ -27,10 +35,7 @@ export default function Pomodoro() {
       </div>
 
       <div class="pomodoro-dots" aria-label="Progress">
-        <span class="pomodoro-dots__dot" data-dot="0"></span>
-        <span class="pomodoro-dots__dot" data-dot="1"></span>
-        <span class="pomodoro-dots__dot" data-dot="2"></span>
-        <span class="pomodoro-dots__dot" data-dot="3"></span>
+        ${dots}
       </div>
     </section>
   `;

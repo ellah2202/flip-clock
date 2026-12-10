@@ -3,6 +3,13 @@
    Ouvert depuis l'icône "Réglages" du header (#settings-toggle).
    ========================================================================== */
 
+import {
+  getSettings,
+  resetSettings,
+  updateClockSettings,
+  updatePomodoroSettings,
+} from "../utils/settings";
+
 const PALETTES = [
   { name: "rose", label: "Rose", bg: "#ffffff", accent: "#ff8585" },
   { name: "green", label: "Vert", bg: "#f6faf6", accent: "#63a96a" },
@@ -12,7 +19,7 @@ const PALETTES = [
 ] as const;
 
 const PRESETS: Record<string, { work: number; short: number; long: number }> = {
-  classic: { work: 25, short: 15, long: 5 },
+  classic: { work: 25, short: 5, long: 15 },
   short: { work: 15, short: 3, long: 9 },
   long: { work: 50, short: 10, long: 30 },
 };
@@ -149,7 +156,7 @@ export default function SettingsDrawer() {
             <div class="preset-row" role="radiogroup" aria-label="Préréglages Pomodoro">
               <button class="preset is-active" type="button" role="radio"
                 aria-checked="true" data-preset="classic">
-                <strong>25 · 15 · 5</strong>
+                <strong>25 · 5 · 15</strong>
                 <span>Classique</span>
               </button>
               <button class="preset" type="button" role="radio"
@@ -333,17 +340,44 @@ export function initSettingsDrawer() {
   const sizeValue = drawer.querySelector<HTMLOutputElement>("#clock-size-value");
   const radiusInput = drawer.querySelector<HTMLInputElement>("#clock-radius");
   const radiusValue = drawer.querySelector<HTMLOutputElement>("#clock-radius-value");
+  const format24Input = drawer.querySelector<HTMLInputElement>("#display-24h");
+  const secondsInput = drawer.querySelector<HTMLInputElement>("#display-seconds");
+  const dateInput = drawer.querySelector<HTMLInputElement>("#display-date");
+
+  const syncClockControls = () => {
+    const { clock } = getSettings();
+
+    if (sizeInput) sizeInput.value = String(clock.size);
+    if (sizeValue) sizeValue.textContent = `${clock.size}%`;
+    if (radiusInput) radiusInput.value = String(clock.radius);
+    if (radiusValue) radiusValue.textContent = `${clock.radius}%`;
+    if (format24Input) format24Input.checked = clock.format24;
+    if (secondsInput) secondsInput.checked = clock.showSeconds;
+    if (dateInput) dateInput.checked = clock.showDate;
+  };
 
   sizeInput?.addEventListener("input", () => {
-    if (sizeValue) sizeValue.textContent = `${sizeInput.value}%`;
+    const size = Number(sizeInput.value);
+    if (sizeValue) sizeValue.textContent = `${size}%`;
+    updateClockSettings({ size });
   });
 
   radiusInput?.addEventListener("input", () => {
-    if (radiusValue) radiusValue.textContent = `${radiusInput.value}%`;
-    document.documentElement.style.setProperty(
-      "--radius-card",
-      `${radiusInput.value}%`
-    );
+    const radius = Number(radiusInput.value);
+    if (radiusValue) radiusValue.textContent = `${radius}%`;
+    updateClockSettings({ radius });
+  });
+
+  format24Input?.addEventListener("change", () => {
+    updateClockSettings({ format24: format24Input.checked });
+  });
+
+  secondsInput?.addEventListener("change", () => {
+    updateClockSettings({ showSeconds: secondsInput.checked });
+  });
+
+  dateInput?.addEventListener("change", () => {
+    updateClockSettings({ showDate: dateInput.checked });
   });
 
   /* ---------- Pomodoro ---------- */
@@ -355,10 +389,31 @@ export function initSettingsDrawer() {
     sessions: drawer.querySelector<HTMLOutputElement>("#pomo-sessions"),
   };
 
-  const setPomodoro = (work: number, short: number, long: number) => {
+  const syncPresetState = () => {
+    const { work, short, long } = getSettings().pomodoro;
+
+    drawer.querySelectorAll<HTMLElement>("[data-preset]").forEach((button) => {
+      const preset = PRESETS[button.dataset.preset ?? ""];
+      const active =
+        !!preset &&
+        preset.work === work &&
+        preset.short === short &&
+        preset.long === long;
+
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-checked", String(active));
+    });
+  };
+
+  const syncPomodoroControls = () => {
+    const { work, short, long, sessions } = getSettings().pomodoro;
+
     if (pomodoro.work) pomodoro.work.textContent = String(work);
     if (pomodoro.short) pomodoro.short.textContent = String(short);
     if (pomodoro.long) pomodoro.long.textContent = String(long);
+    if (pomodoro.sessions) pomodoro.sessions.textContent = String(sessions);
+
+    syncPresetState();
   };
 
   drawer.querySelectorAll<HTMLElement>("[data-preset]").forEach((button) => {
@@ -366,8 +421,8 @@ export function initSettingsDrawer() {
       const preset = PRESETS[button.dataset.preset ?? ""];
       if (!preset) return;
 
-      selectGroup(drawer, "[data-preset]", button);
-      setPomodoro(preset.work, preset.short, preset.long);
+      updatePomodoroSettings(preset);
+      syncPomodoroControls();
     });
   });
 
@@ -385,13 +440,19 @@ export function initSettingsDrawer() {
       const next = Math.min(max, Math.max(min, Number(output.textContent) + step));
       output.textContent = String(next);
 
-      // Toute valeur personnalisée désélectionne les préréglages.
-      drawer.querySelectorAll<HTMLElement>("[data-preset]").forEach((preset) => {
-        preset.classList.remove("is-active");
-        preset.setAttribute("aria-checked", "false");
-      });
+      if (target === "pomo-work") updatePomodoroSettings({ work: next });
+      else if (target === "pomo-short") updatePomodoroSettings({ short: next });
+      else if (target === "pomo-long") updatePomodoroSettings({ long: next });
+      else if (target === "pomo-sessions") {
+        updatePomodoroSettings({ sessions: next });
+      }
+
+      syncPresetState();
     });
   });
+
+  syncClockControls();
+  syncPomodoroControls();
 
   /* ---------- Reset ---------- */
 
@@ -409,22 +470,9 @@ export function initSettingsDrawer() {
     const french = drawer.querySelector<HTMLElement>('[data-lang="fr"]');
     if (french) selectGroup(drawer, "[data-lang]", french);
 
-    if (sizeInput) sizeInput.value = "100";
-    if (sizeValue) sizeValue.textContent = "100%";
-
-    if (radiusInput) radiusInput.value = "22";
-    if (radiusValue) radiusValue.textContent = "22%";
-    document.documentElement.style.removeProperty("--radius-card");
-
-    ["#display-24h", "#display-seconds", "#display-date"].forEach((selector) => {
-      const input = drawer.querySelector<HTMLInputElement>(selector);
-      if (input) input.checked = true;
-    });
-
-    const classic = drawer.querySelector<HTMLElement>('[data-preset="classic"]');
-    if (classic) selectGroup(drawer, "[data-preset]", classic);
-    setPomodoro(25, 15, 5);
-    if (pomodoro.sessions) pomodoro.sessions.textContent = "4";
+    resetSettings();
+    syncClockControls();
+    syncPomodoroControls();
   };
 
   drawer.querySelector("#settings-reset")?.addEventListener("click", reset);

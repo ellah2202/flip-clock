@@ -1,16 +1,33 @@
 import { alarm } from "./alarm";
 import { computed, signal } from "./signals";
 import { setFlipEffect } from "./tools";
+import { getSettings } from "./settings";
 
 type Mode = "focus" | "short" | "long";
 
-const MODES: Record<Mode, { label: string; minutes: number }> = {
-  focus: { label: "focus", minutes: 25 },
-  short: { label: "short break", minutes: 5 },
-  long: { label: "long break", minutes: 15 },
+const MODE_LABELS: Record<Mode, string> = {
+  focus: "focus",
+  short: "short break",
+  long: "long break",
 };
 
 const STORAGE_KEY = "pomodoro";
+
+function isMode(value: unknown): value is Mode {
+  return value === "focus" || value === "short" || value === "long";
+}
+
+function modeMinutes(mode: Mode) {
+  const { work, short, long } = getSettings().pomodoro;
+
+  if (mode === "focus") return work;
+  if (mode === "short") return short;
+  return long;
+}
+
+function sessionCount() {
+  return Math.max(1, getSettings().pomodoro.sessions);
+}
 
 type PomodoroState = {
   currentMode: Mode;
@@ -22,7 +39,7 @@ type PomodoroState = {
 
 export function initPomodoro() {
   let currentMode: Mode = "focus";
-  let remainingSeconds = MODES[currentMode].minutes * 60;
+  let remainingSeconds = modeMinutes(currentMode) * 60;
   let isRunning = false;
   let intervalId: number | null = null;
   let completedFocus = 0;
@@ -31,7 +48,7 @@ export function initPomodoro() {
   const savedState = localStorage.getItem(STORAGE_KEY);
   if (savedState) {
     const parsed: PomodoroState = JSON.parse(savedState);
-    if (parsed.currentMode in MODES) currentMode = parsed.currentMode;
+    if (isMode(parsed.currentMode)) currentMode = parsed.currentMode;
     if (typeof parsed.remainingSeconds === "number") remainingSeconds = parsed.remainingSeconds;
     if (typeof parsed.completedFocus === "number") completedFocus = parsed.completedFocus;
     if (typeof parsed.isRunning === "boolean") isRunning = parsed.isRunning;
@@ -52,7 +69,8 @@ export function initPomodoro() {
   const resetBtn = document.querySelector<HTMLButtonElement>("#pomodoro-reset");
   const skipBtn = document.querySelector<HTMLButtonElement>("#pomodoro-skip");
   const tabs = document.querySelectorAll<HTMLAnchorElement>(".pomodoro-tabs__tab");
-  const dots = document.querySelectorAll<HTMLElement>(".pomodoro-dots__dot");
+  const dotsContainer = document.querySelector<HTMLElement>(".pomodoro-dots");
+  let dots: HTMLElement[] = [];
 
   setFlipEffect("pomodoro-minutes", () => minutes.value);
   setFlipEffect("pomodoro-seconds", () => seconds.value);
@@ -68,17 +86,34 @@ export function initPomodoro() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }
 
+  function renderDots() {
+    if (!dotsContainer) return;
+
+    const count = sessionCount();
+    if (dotsContainer.children.length !== count) {
+      dotsContainer.innerHTML = Array.from(
+        { length: count },
+        (_, index) => `<span class="pomodoro-dots__dot" data-dot="${index}"></span>`
+      ).join("");
+    }
+
+    dots = Array.from(
+      dotsContainer.querySelectorAll<HTMLElement>(".pomodoro-dots__dot")
+    );
+    dots.forEach((dot, index) => {
+      dot.classList.toggle("is-on", index < completedFocus);
+    });
+  }
+
   function render() {
-    if (labelEl) labelEl.textContent = MODES[currentMode].label;
+    if (labelEl) labelEl.textContent = MODE_LABELS[currentMode];
 
     tabs.forEach((tab) => {
       const isActive = tab.dataset.mode === currentMode;
       tab.classList.toggle("is-active", isActive);
     });
 
-    dots.forEach((dot, index) => {
-      dot.classList.toggle("is-on", index < completedFocus);
-    });
+    renderDots();
 
     if (startBtn) {
       startBtn.innerHTML = isRunning
@@ -100,7 +135,7 @@ export function initPomodoro() {
 
   function setMode(mode: Mode) {
     currentMode = mode;
-    remainingSeconds = MODES[mode].minutes * 60;
+    remainingSeconds = modeMinutes(mode) * 60;
     isRunning = false;
     endAt = null;
     stopInterval();
@@ -111,8 +146,9 @@ export function initPomodoro() {
 
   function nextMode() {
     if (currentMode === "focus") {
-      completedFocus = Math.min(completedFocus + 1, 4);
-      if (completedFocus === 4) {
+      const sessions = sessionCount();
+      completedFocus = Math.min(completedFocus + 1, sessions);
+      if (completedFocus >= sessions) {
         setMode("long");
       } else {
         setMode("short");
@@ -194,7 +230,7 @@ export function initPomodoro() {
     isRunning = false;
     endAt = null;
     stopInterval();
-    remainingSeconds = MODES[currentMode].minutes * 60;
+    remainingSeconds = modeMinutes(currentMode) * 60;
     alarm.stop();
     syncTime();
     render();
@@ -229,13 +265,28 @@ export function initPomodoro() {
     const handler = (event: Event) => {
       event.preventDefault();
       const mode = tab.dataset.mode as Mode | undefined;
-      if (!mode || !(mode in MODES)) return;
+      if (!isMode(mode)) return;
       alarm.stop();
       setMode(mode);
     };
     tab.addEventListener("click", handler);
     tabHandlers.push({ el: tab, handler });
   });
+
+  // Les réglages modifient les durées et le nombre de sessions à chaud.
+  const onSettingsChange = () => {
+    completedFocus = Math.min(completedFocus, sessionCount());
+
+    // Un minuteur à l'arrêt repart sur la nouvelle durée du mode courant.
+    if (!isRunning) {
+      remainingSeconds = modeMinutes(currentMode) * 60;
+      syncTime();
+    }
+
+    render();
+    saveState();
+  };
+  window.addEventListener("settingschange", onSettingsChange);
 
   if (isRunning && endAt !== null) {
     remainingSeconds = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
@@ -267,6 +318,7 @@ export function initPomodoro() {
     resetBtn?.removeEventListener("click", onReset);
     skipBtn?.removeEventListener("click", onSkip);
     document.removeEventListener("visibilitychange", onVisibilityChange);
+    window.removeEventListener("settingschange", onSettingsChange);
     tabHandlers.forEach(({ el, handler }) => el.removeEventListener("click", handler));
   };
 }
