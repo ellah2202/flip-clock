@@ -769,6 +769,7 @@ section {
   align-items: center;
   margin: 2%;
   font-size: x-large;
+  text-align: center;
 }
 
 .count-btn {
