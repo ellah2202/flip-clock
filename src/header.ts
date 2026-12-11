@@ -72,14 +72,30 @@ themeToggle?.addEventListener("click", () => {
   applyTheme(currentTheme === "dark" ? "light" : "dark");
 });
 
+// Sur mobile, le paysage n'est imposé par le navigateur qu'en plein écran.
+// Quand le navigateur refuse (iOS Safari), la rotation CSS assure le paysage.
+async function lockLandscape() {
+  const orientation = screen.orientation;
+
+  if (typeof orientation?.lock !== "function") return;
+
+  try {
+    await orientation.lock("landscape");
+  } catch {
+    /* verrou d'orientation non supporté ici */
+  }
+}
+
 fullscreenToggle?.addEventListener("click", async () => {
   try {
     const content = document.querySelector<HTMLElement>("#content");
 
     if (!document.fullscreenElement) {
       await content?.requestFullscreen();
+      await lockLandscape();
     } else {
       await document.exitFullscreen();
+      screen.orientation?.unlock?.();
     }
   } catch (error) {
     console.error("Fullscreen error:", error);
