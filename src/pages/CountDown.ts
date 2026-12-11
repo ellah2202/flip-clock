@@ -34,7 +34,7 @@ export default function CountDown() {
             </div>
         </div>
         <div class="count-button">
-            <button class="count-btn" type="button">
+            <button class="count-btn" type="button" id="count-modal-btn">
                 <span aria-hidden="true">✚</span> Create a Countdown Timer
             </button>
         </div>

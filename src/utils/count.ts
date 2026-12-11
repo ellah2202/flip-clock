@@ -1,3 +1,4 @@
+import { setFlipEffect } from "./tools";
 
 class TimeRemained {
     days    : string;
@@ -26,4 +27,7 @@ export function countdown(t_year: number, t_month: number, t_date: number, t_hou
 
     return (new TimeRemained(days, hours, minutes, seconds));
 }
+
+//setFlipEffect for everything
+
 

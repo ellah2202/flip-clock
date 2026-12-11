@@ -1,7 +1,7 @@
 
 export default function CountDownModal() {
     `
-    <section id="myModal" class="modal">
+    <section id="count-modal" class="modal">
         <span class="close">&times;</span>
         <div class="countdown-content">
             <form action="">
