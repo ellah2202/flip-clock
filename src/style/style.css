@@ -1756,3 +1756,10 @@ body.is-drawer-open {
   text-decoration: none;
   cursor: pointer;
 }
+
+/****Last fix***/ 
+
+
+#custom-bg {
+  border: 1px var(--ink) dotted;
+}
