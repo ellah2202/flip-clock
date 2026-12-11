@@ -23,7 +23,7 @@ const STORAGE_KEY = "settings";
 export const DEFAULT_SETTINGS: AppSettings = {
   clock: {
     size: 100,
-    radius: 22,
+    radius: 5,
     format24: true,
     showSeconds: true,
     showDate: true,
