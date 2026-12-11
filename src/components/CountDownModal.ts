@@ -10,9 +10,8 @@ export default function CountDownModal() {
                 <input type="text" id="count-title-input" placeholder="Title" aria-label="Title">
                 <button class="count-btn" type="submit">Start countdown</button>
             </form>
-            <h2>Preset Countdowns</h2>
+            <h2>Today</h2>
             <ul class="count-list">
-                <li data-preset="today">Today</li>
                 <li data-preset="midnight">Midnight</li>
                 <li data-preset="noon">Noon</li>
                 <li data-preset="evening">Evening</li>

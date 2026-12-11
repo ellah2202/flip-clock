@@ -120,8 +120,8 @@ export default function SettingsDrawer() {
             <div class="settings-row">
               <label class="settings-row__label" for="clock-radius">Arrondi</label>
               <div class="range">
-                <input id="clock-radius" type="range" min="0" max="100" step="1" value="22" aria-label="Arrondi des cartes">
-                <output id="clock-radius-value" for="clock-radius">22%</output>
+                <input id="clock-radius" type="range" min="0" max="100" step="1" value="5" aria-label="Arrondi des cartes">
+                <output id="clock-radius-value" for="clock-radius">5%</output>
               </div>
             </div>
 

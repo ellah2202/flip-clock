@@ -22,7 +22,6 @@
   --radius-card: 10px;
   --radius-dock: 14px;
 
-  /* Teinte du cadran du logo : identique en clair comme en sombre. */
   --logo-face: #FED9D9;
 }
 
@@ -1744,6 +1743,7 @@ body.is-drawer-open {
 }
 
 .close {
+  margin: 0 0 0 20px;
   color: #aaaaaa;
   float: right;
   font-size: 28px;

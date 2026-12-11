@@ -86,14 +86,12 @@ function save(target: number, title: string) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ target, title }));
 }
 
-/** L'instant `hours:minutes` le plus proche encore dans le futur (aujourd'hui ou demain). */
 function nextAt(now: Date, hours: number, minutes: number) {
     const candidate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hours, minutes, 0, 0);
     if (candidate.getTime() > now.getTime()) return candidate.getTime();
     return candidate.setDate(candidate.getDate() + 1);
 }
 
-/** Le prochain 1er janvier à minuit : la valeur par défaut du countdown. */
 function nextNewYear() {
     const now = new Date();
     const january = new Date(now.getFullYear(), 0, 1, 0, 0, 0, 0).getTime();
@@ -102,13 +100,11 @@ function nextNewYear() {
         : new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0, 0).getTime();
 }
 
-/** La cible par défaut, pour l'affichage statique de la page. */
 export function defaultCountDown() {
     const target = nextNewYear();
     return { target, title: "New Year", date: formatDate(target) };
 }
 
-/** Traduit les `data-*` d'une entrée de preset en instant cible. */
 function resolvePreset(data: DOMStringMap): number | null {
     const now = new Date();
 
@@ -117,7 +113,6 @@ function resolvePreset(data: DOMStringMap): number | null {
         return Number.isFinite(seconds) ? Date.now() + seconds * 1000 : null;
     }
 
-    if (data.preset === "today") return nextAt(now, 23, 59);
     if (data.preset === "midnight") return nextAt(now, 0, 0);
     if (data.preset === "noon") return nextAt(now, 12, 0);
     if (data.preset === "evening") return nextAt(now, 18, 0);
