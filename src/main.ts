@@ -10,6 +10,7 @@ import { initPomodoro } from "./utils/pomodoro";
 import { addItem, clearDone, initTodo, removeItem, toggleIsDone } from "./utils/check";
 import CountDown from './pages/CountDown';
 import { initTimer } from './utils/timer';
+import { initCountDown } from './utils/count';
 
 type Pages = "clock" | "checklist" | "pomodoro" | "timer" | "countdown";
 
@@ -33,6 +34,7 @@ app.innerHTML = `
 let stopClock: (() => void) | null = null;
 let stopPomodoro: (() => void) | null = null;
 let stopTimer: (() => void) | null = null;
+let stopCountDown: (() => void) | null = null;
 
 function navigate(page: Pages) {
   const content = document.querySelector<HTMLElement>("#content")!;
@@ -53,6 +55,11 @@ function navigate(page: Pages) {
     stopTimer = null;
   }
 
+  if (stopCountDown) {
+    stopCountDown();
+    stopCountDown = null;
+  }
+
   content.innerHTML = pages[page]();
 
   if (page === "clock") {
@@ -65,6 +72,10 @@ function navigate(page: Pages) {
 
   if (page === "timer") {
     stopTimer = initTimer();
+  }
+
+  if (page === "countdown") {
+    stopCountDown = initCountDown();
   }
 
   if (page === "checklist") {

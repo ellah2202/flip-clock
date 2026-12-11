@@ -23,7 +23,7 @@ export default function Navbar() {
         <span class="icon-mask" style="--icon-src: url('${stopwatchUrl}')" aria-hidden="true"></span>
         <span>StopWatch</span>
       </a>
-      <a class="dock__item" href="#timer" data-page="countdown">
+      <a class="dock__item" href="#countdown" data-page="countdown">
         <span class="icon-mask" style="--icon-src: url('${countdownUrl}')" aria-hidden="true"></span>
         <span>CountDown</span>
       </a>

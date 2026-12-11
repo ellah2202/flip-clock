@@ -1,18 +1,5 @@
-
-var modal = document.getElementById("count-modal");
-var btn = document.getElementById("count-modal-btn");
-var close = document.querySelector<HTMLSpanElement>(".close");
-
-btn.onclick = () => {
-  modal.style.display = "block";
-}
-
-close!.onclick = () => {
-  modal.style.display = "none";
-};
-
-window.onclick = (event) => {
-  if (event.target == modal) {
-    modal.style.display = "none";
-  }
+/** Ouvre ou ferme le modal de création de countdown. */
+export function setCountDownModalOpen(open: boolean) {
+  const modal = document.getElementById("count-modal");
+  if (modal) modal.style.display = open ? "block" : "none";
 }
