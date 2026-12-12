@@ -582,10 +582,15 @@ section {
 /******** Pomodoro ********/
 
 .page-pomodoro {
+  /* Tout le pomodoro (carte, chiffres, libellés, écarts) se dimensionne à
+     partir de cette échelle : elle est réduite sur les petites fenêtres pour
+     que les chiffres restent proportionnels à la carte. */
+  --pomodoro-scale: 1;
+
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 28px;
+  gap: calc(28px * var(--pomodoro-scale));
   padding: 24px;
 }
 
@@ -609,15 +614,15 @@ section {
 
 .pomodoro-row {
   display: flex;
-  gap: 34px;
+  gap: calc(34px * var(--pomodoro-scale, 1));
 }
 
 .pomodoro-card {
   position: relative;
-  width: 222px;
-  height: 316px;
+  width: calc(222px * var(--pomodoro-scale, 1));
+  height: calc(316px * var(--pomodoro-scale, 1));
   background: var(--card);
-  border-radius: 22px;
+  border-radius: calc(22px * var(--pomodoro-scale, 1));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -629,25 +634,25 @@ section {
   left: 0;
   right: 0;
   top: 50%;
-  height: 3px;
+  height: calc(3px * var(--pomodoro-scale, 1));
   background: var(--bg);
   transform: translateY(-50%);
 }
 
 .pomodoro-card__label {
   position: absolute;
-  top: 16px;
-  left: 16px;
-  font-size: 18px;
+  top: calc(16px * var(--pomodoro-scale, 1));
+  left: calc(16px * var(--pomodoro-scale, 1));
+  font-size: calc(18px * var(--pomodoro-scale, 1));
   font-weight: 400;
 }
 
 .pomodoro-card__number {
   font-family: var(--font-digits);
   font-weight: 300;
-  font-size: 150px;
+  font-size: calc(150px * var(--pomodoro-scale, 1));
   line-height: 1;
-  margin-top: 14px;
+  margin-top: calc(14px * var(--pomodoro-scale, 1));
 }
 
 .pomodoro-controls {
@@ -1416,12 +1421,10 @@ body.is-drawer-open {
     right: 8px;
   }
 
-  .pomodoro-card__label {
-    font-size: 12px;
-  }
-
-  .pomodoro-card__number {
-    font-size: 60px;
+  .page-pomodoro {
+    /* Carte et chiffres réduits ensemble : le chiffre garde la même
+       proportion dans la carte qu'en grand écran. */
+    --pomodoro-scale: 0.72;
   }
 
   .pomodoro-dots__dot {
@@ -1613,6 +1616,29 @@ body.is-drawer-open {
     right: 14px;
     bottom: 16px;
     font-size: 15px;
+  }
+}
+
+/* Fenêtre étroite : les deux cartes doivent tenir côte à côte.
+   (Exclut le téléphone en portrait pivoté, où la largeur de mise en page est
+   en réalité la hauteur de l'écran.) */
+@media (max-width: 420px) and (pointer: fine) {
+  .page-pomodoro {
+    --pomodoro-scale: 0.6;
+  }
+}
+
+/* Fenêtre courte : on réduit la hauteur des cartes pour que les onglets, les
+   boutons et le dock tiennent sans masquer les commandes. */
+@media (max-height: 500px) {
+  .page-pomodoro {
+    --pomodoro-scale: 0.62;
+  }
+}
+
+@media (max-height: 440px) {
+  .page-pomodoro {
+    --pomodoro-scale: 0.52;
   }
 }
 
